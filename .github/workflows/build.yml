@@ -8,6 +8,8 @@ on:
 
 jobs:
   test:
+    # Local mode (ci-cost-1): a PR starts no runner.
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     runs-on: ubuntu-latest
 
     strategy:
